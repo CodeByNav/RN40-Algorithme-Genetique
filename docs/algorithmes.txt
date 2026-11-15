@@ -1,0 +1,14 @@
+==========================================================================================
+                                ALGORTITHMES
+==========================================================================================
+
+
+1. Initialiser un individu; algo itératif
+Nom : initialiser_individu_iterative
+Données : un entier longIndiv qui représente la longueur de l'individu
+Résultat : obtenir une liste chainée qui représente un individu de taille longIndiv dont les bits sont générés de façon aléaoires
+
+individu;
+n:=longIndiv;
+tant que (n !=0) faire
+    individu:=individu+
