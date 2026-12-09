@@ -22,7 +22,7 @@ int longIndividu(individu indi){
     if(estVide(indi)){
         return 0;
     }
-    return 1 + longIndividu(individuSuiv(indi));
+    return 1 + longIndividu(bitSuiv(indi));
 }
 
 char TirerBitAleatoire(){
