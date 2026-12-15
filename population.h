@@ -1,18 +1,38 @@
+#ifndef POPULATION_H
+#define POPULATION_H
+
 #include <stdio.h>
 #include <stdlib.h>
 #include "individu.h"
 
+
+#define A -1
+#define B 1
+
 typedef struct pop{
-    element* tete; // pointeur vers le premier individu de la population
+    individu indi; // pointeur vers le premier individu de la population
+    double scoreFitness;
     struct pop *suivant; // pointeur vers la population suivante
-} population;
 
-typedef population *pop;
+} elements;
 
-pop initialiser_population(int taillePop, int longIndiv);
+typedef elements *Population;
 
-pop trier_population(pop popu, float A, float B);
+Population initialiser_population(int taillePop, int longIndiv);
+//Population tetePopulation(Population population);
 
-pop meilleur_individu(pop popu, int tselect);
+Population restePopulation(Population population);
 
-pop croiser_population(pop popu, float pCroise);
+Population ajoutIndividu(Population population, individu indi);
+Population trier_population(Population population);
+
+Population meilleur_individu(Population population, int tselect);
+
+Population croiser_population(Population population, float pCroise);
+
+int estVidePopulation(Population population);
+Population initialiser_population(int nbIndividus,int longIndiv);
+void afficher_population(Population population);
+
+
+#endif

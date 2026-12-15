@@ -1,3 +1,6 @@
+#ifndef INDIVIDU_H
+#define INDIVIDU_H
+
 #include <math.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -11,6 +14,7 @@ typedef struct elem{// individu codé du poid fort au faible
 
 typedef element *individu;
 
+//Individu
 int estVide(individu a);
 individu bitSuiv(individu indi);
 int bit(individu indi);
@@ -28,3 +32,6 @@ float calcul_fitness(individu personne, float A, float B);//calcul la qualité d
 
 //fonction affichage pour test
 void afficher_individu(individu personne);
+
+
+#endif

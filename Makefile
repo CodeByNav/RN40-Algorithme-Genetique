@@ -2,17 +2,20 @@ CC = gcc
 CFLAGS = -Wall -Wextra -std=c11
 LDLIBS = -lm
 
-programme: main.o individu.o
-	$(CC) main.o individu.o -o programme $(LDLIBS)
+programme: main.o individu.o population.o
+	$(CC) main.o individu.o population.o -o programme $(LDLIBS)
 
-main.o: main.c individu.h
+main.o: main.c individu.h population.h
 	$(CC) $(CFLAGS) -c main.c -o main.o
 
 individu.o: individu.c individu.h
-	$(CC) $(CFLAGS) -c individu.c -o individu.o
+	$(CC) $(CFLAGS) -c individu.c -o individu.o 
+
+population.o: population.c population.h
+	$(CC) $(CFLAGS) -c population.c -o population.o
 
 clean:
-	rm -f main.o individu.o programme
+	rm -f main.o individu.o population.o programme
 
 .PHONY: clean
 

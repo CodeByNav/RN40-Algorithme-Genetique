@@ -1,7 +1,5 @@
-#include "individu.h"
+#include "population.h"
 #include <stdio.h>
-
-
 
 
 int main(){
@@ -33,6 +31,18 @@ int main(){
     afficher_individu(enfant2);
     printf("sa valeur de fitness est :%f\n",calcul_fitness(enfant2, -1, 1));
 
+    printf("\n\n\n");
+    printf("test pour population\n");
 
+    int taillePop = 5;
+    int longIndiv = 8;
+    Population pop = initialiser_population(taillePop, longIndiv);
+    printf("\n= avant le trie\n");
+    afficher_population(pop);
+    pop = trier_population(pop);
+
+    printf("\n===après le tri==\n");
+    afficher_population(pop);
+    
     return 0;
 }
