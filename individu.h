@@ -11,10 +11,17 @@ typedef struct elem{// individu codé du poid fort au faible
 
 typedef element *individu;
 
+int estVide(individu a);
+individu bitSuiv(individu indi);
+int bit(individu indi);
+individu individuVide();
+int longIndividu(individu indi);
+char TirerBitAleatoire();
+individu ajoutBit(individu indi, Bit bit);
 individu initialiser_individu_iterative(int longIndiv);
 individu initialiser_individu_recursive(int longIndiv);
-double decoder_individu(individu personne);// binaire->decimal
-individu croiser_deux_individus(individu individu1,individu individu2, float pCroise); // donne un nouveau individu en croisant deux autres selon probabilité pCroise
+int decoder_individu(individu personne);// binaire->entier
+void croiser_deux_individus(individu indi1, individu indi2,individu *nouvIndividu1, individu *nouvIndividu2,float pCroise);
 float calcul_fitness(individu personne, float A, float B);//calcul la qualité de l'individu
 
 
