@@ -1,4 +1,6 @@
 #include "population.h"
+#include "individu.h"
+#include <stdio.h>
 
 Population CreerPopulationVide(){
     Population nouvPopulation = (Population)malloc(sizeof(elements));
@@ -11,7 +13,7 @@ int estVidePopulation(Population popu){
     return popu == NULL;
 }
 
-Population initialiser_population(int taillepop, int longIndiv){
+Population initialiser_population(int taillepop, int longIndiv){//il faut init individus
     if(taillepop > 0){
         Population nouvPopulation = CreerPopulationVide();
         individu nouvIndividu = initialiser_individu_recursive(longIndiv);
@@ -108,5 +110,57 @@ void afficher_population(Population population){
         printf("fitness : %f\n\n", tempo->scoreFitness);
         tempo = tempo->suivant;
         i++;
+    }
+}
+int taillePopulation(Population population){
+    if(estVidePopulation(population)){
+        return 0;
+    }
+    return 1+taillePopulation(restePopulation(population));
+}
+
+void supprimerPopulation(Population population){
+
+}
+
+void recopierIndividu(individu destination, individu source){
+    if(destination != NULL && source != NULL){
+        destination->element = source->element;
+        recopierIndividu(destination->suivant, source->suivant);
+    }
+}
+
+Population selectionnerMeilleursIndividus(Population population, int tSelect){
+    if(tSelect<=0){
+        fprintf(stderr, "tSelect doit être strictement positif\n");
+        return NULL;
+    }
+    else if(tSelect>taillePopulation(population)){
+        fprintf(stderr, "Sélection impossible, tSelect est plus rand que la taille de la population\n");
+        return NULL;
+    }
+    else{
+        Population tempo1=population; //pour suivre population 
+        Population tempo2=population; // pour suivre tSelect
+        int cpt=0;
+        //individu à partir duquel on va modif
+        while(cpt<tSelect){
+            tempo1=tempo1->suivant;
+            cpt++;
+        }
+
+        cpt=0;
+        while(tempo1!=NULL){
+            if(cpt==tSelect){
+                cpt=0;
+                tempo2=population;
+            }
+                tempo1->scoreFitness=tempo2->scoreFitness;
+                recopierIndividu(tempo1->indi, tempo2->indi);
+                tempo1=tempo1->suivant;
+                tempo2=tempo2->suivant;
+                cpt++;
+        }
+        return population;
     }
 }

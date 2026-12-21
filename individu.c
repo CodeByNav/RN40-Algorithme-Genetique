@@ -148,3 +148,4 @@ void afficher_individu(individu personne){
     }
 }
 
+//definir supprimer individus

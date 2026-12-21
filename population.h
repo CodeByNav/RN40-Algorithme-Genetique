@@ -18,6 +18,7 @@ typedef struct pop{
 
 typedef elements *Population;
 
+int estVidePopulation(Population popu);
 Population initialiser_population(int taillePop, int longIndiv);
 //Population tetePopulation(Population population);
 
@@ -33,6 +34,9 @@ Population croiser_population(Population population, float pCroise);
 int estVidePopulation(Population population);
 Population initialiser_population(int nbIndividus,int longIndiv);
 void afficher_population(Population population);
-
+int taillePopulation(Population population);
+void supprimerPopulation(Population population); ////à faire
+void recopierIndividu(individu destination, individu source);
+Population selectionnerMeilleursIndidividus(Population population, int tSelect);
 
 #endif
