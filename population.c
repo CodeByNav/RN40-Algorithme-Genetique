@@ -120,7 +120,18 @@ int taillePopulation(Population population){
 }
 
 void supprimerPopulation(Population population){
-
+    if(estVidePopulation(population)){
+        return;
+    }
+    else{
+        Population tempo;
+        while(population!=NULL){
+            tempo=population;
+            population=population->suivant;
+            supprimerIndividu(tempo->indi);
+            free(tempo);
+        }
+    }
 }
 
 void recopierIndividu(individu destination, individu source){

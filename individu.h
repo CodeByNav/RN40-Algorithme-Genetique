@@ -1,10 +1,8 @@
 #ifndef INDIVIDU_H
 #define INDIVIDU_H
 
-#include <math.h>
 #include <stdlib.h>
 #include <stdio.h>
-#include <time.h>
 
 typedef char Bit; // valeur du bit
 typedef struct elem{// individu codé du poid fort au faible
@@ -27,7 +25,7 @@ individu initialiser_individu_recursive(int longIndiv);
 int decoder_individu(individu personne);// binaire->entier
 void croiser_deux_individus(individu indi1, individu indi2,individu *nouvIndividu1, individu *nouvIndividu2,float pCroise);
 float calcul_fitness(individu personne, float A, float B);//calcul la qualité de l'individu
-
+void supprimerIndividu(individu indi);
 
 
 //fonction affichage pour test

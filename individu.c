@@ -149,3 +149,17 @@ void afficher_individu(individu personne){
 }
 
 //definir supprimer individus
+
+void supprimerIndividu(individu indi){
+    if(estVide(indi)){
+        return;
+    }
+    else{
+        individu tempo;
+        while(indi!=NULL){
+            tempo=indi;
+            indi=indi->suivant;
+            free(tempo);
+        }
+    }
+}
