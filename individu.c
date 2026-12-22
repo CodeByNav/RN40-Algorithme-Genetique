@@ -24,7 +24,7 @@ int bit(individu indi){
     return indi->element;
 }
 
-individu individuVide(){ //prq ??
+individu individuVide(){
     return NULL;
 }
 
@@ -35,7 +35,7 @@ int longIndividu(individu indi){
     return 1 + longIndividu(bitSuiv(indi));
 }
 
-char TirerBitAleatoire(){
+Bit TirerBitAleatoire(){
     Bit res = rand()%2; // donne 0 ou 1
     return res;
 }
@@ -75,7 +75,7 @@ individu initialiser_individu_recursive(int longIndiv){
 }
 
 int decoder_individu(individu indi){
-    double res = 0;
+    int res = 0;
     while(!estVide(indi)){
         res = res * 2 + bit(indi);
         indi = bitSuiv(indi);
@@ -83,23 +83,6 @@ int decoder_individu(individu indi){
     return res;
 }
 
-/*
-individu croiser_deux_individus(individu indi1, individu indi2, float pCroise){
-    individu nouvIndividu = individuVide();
-
-    if((longIndividu(indi1) != longIndividu(indi2)) || (estVide(indi1) && estVide(indi2))){
-        return nouvIndividu;
-    }else{
-        float p = (float)rand()/(float)(RAND_MAX);
-        if(p < pCroise){
-            nouvIndividu = ajoutBit(croiser_deux_individus(bitSuiv(indi1), bitSuiv(indi2), pCroise), bit(indi1));
-        }else{
-            nouvIndividu = ajoutBit(croiser_deux_individus(bitSuiv(indi1), bitSuiv(indi2), pCroise), bit(indi2));
-        }
-
-    }
-}
-*/
 
 void croiser_deux_individus(individu indi1, individu indi2,individu *nouvIndividu1,individu *nouvIndividu2,float pCroise){
 
@@ -162,4 +145,20 @@ void supprimerIndividu(individu indi){
             free(tempo);
         }
     }
+}
+void recopierIndividu(individu destination, individu source){
+    if(destination != NULL && source != NULL){
+        destination->element = source->element;
+        recopierIndividu(destination->suivant, source->suivant);
+    }
+}
+
+
+float calcul_fitness2(individu personne, float A2, float B2){
+    //calcul de f2
+    int longIndiv = longIndividu(personne);
+    double x = decoder_individu(personne);
+    double res = (x/pow(2,longIndiv))*(B2-A2)+A2;
+    double f2=-log2(res);
+    return f2;
 }
