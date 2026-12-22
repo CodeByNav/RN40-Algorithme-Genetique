@@ -69,37 +69,40 @@ Population trier_population(Population population){
         Population plusPetit = NULL;
         Population plusGrand = NULL;
         Population tempo=population->suivant;
+        Population tempo2;
+
+        pivot->suivant=NULL;
 
         while(tempo!=NULL){
+            tempo2=tempo->suivant;
+
             if(tempo->scoreFitness<=pivot->scoreFitness){
-                plusPetit=ajoutIndividu(plusPetit,tempo->indi);
+                tempo->suivant=plusPetit;
+                plusPetit=tempo;
             }
             else{
-                plusGrand=ajoutIndividu(plusGrand,tempo->indi);
+                tempo->suivant=plusGrand;
+                plusGrand=tempo;
             }
-            tempo=tempo->suivant;
+            tempo=tempo2;
         }
         plusPetit=trier_population(plusPetit);
         plusGrand=trier_population(plusGrand);
 
         //pour les raccorder; ordre décroissant
-        Population tempo2=plusGrand;
+        pivot->suivant=plusPetit;
+        tempo2=plusGrand;
+
         if(tempo2==NULL){
-            pivot->suivant=plusPetit;
             return pivot;
         }
         else{
             while(tempo2->suivant!=NULL){
-            tempo2=tempo2->suivant;
-        }
-        tempo2->suivant=pivot;
-        pivot->suivant=plusPetit;
-        return plusGrand;
-
-        }
-        
-    }
-}
+                tempo2=tempo2->suivant;
+            }
+            tempo2->suivant=pivot;
+            return plusGrand;
+        }}}
 
 
 void afficher_population(Population population){
@@ -219,7 +222,7 @@ Population croiserPopulation(Population population,float pCroise){//croiser 2 in
 
         individu nouveauIndividu1=NULL; //individu en tete de la nouvelle population
         individu nouveauIndividu2 = NULL;
-
+        
         croiser_deux_individus(individuARecopie1, individuARecopie2, &nouveauIndividu1, &nouveauIndividu2, pCroise);
         nouvellePopulation = ajoutIndividu(nouvellePopulation,nouveauIndividu1);
         nouvellePopulation = ajoutIndividu(nouvellePopulation, nouveauIndividu2);
