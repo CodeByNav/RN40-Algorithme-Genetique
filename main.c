@@ -7,20 +7,20 @@ int main(){
     srand((unsigned int)time(NULL));
 
     //Params
+    /*A et B pour le calcul de la fitness sont à modifier directement dans population.h*/
     int taillePop = 20;
     int longIndiv = 8;
     float pCroise = 0.5;
     int tauxSelection = 20;
     int tSelect = taillePop * tauxSelection / 100;
     int nGen = 10;
-    printf("ici\n");
     Population population=initialiser_population(taillePop, longIndiv);
     printf("population initiale\n");
     afficher_population(population);
     Population nouvellePopulation=NULL;
 
     for(int i=0;i<nGen; i++){
-        printf("on croise la population n° %d\n",i+2);
+        printf("on croise la population n° %d\n",i+1);
         nouvellePopulation=croiserPopulation(population, pCroise);
         if(nouvellePopulation == NULL){
         supprimerPopulation(population);

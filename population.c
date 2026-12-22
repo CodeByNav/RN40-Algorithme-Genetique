@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-Population CreerPopulationVide(){
+Population creerMaillonPopulation(){
     Population nouvPopulation = (Population)malloc(sizeof(elements));
     nouvPopulation->indi = NULL;
     nouvPopulation->suivant = NULL;
@@ -16,7 +16,7 @@ int estVidePopulation(Population popu){
 
 Population initialiser_population(int taillepop, int longIndiv){//il faut init individus
     if(taillepop > 0){
-        Population nouvPopulation = CreerPopulationVide();
+        Population nouvPopulation = creerMaillonPopulation();
         individu nouvIndividu = initialiser_individu_recursive(longIndiv);
         nouvPopulation->indi = nouvIndividu;
         nouvPopulation->scoreFitness=calcul_fitness(nouvIndividu, A, B);
@@ -37,7 +37,7 @@ Population restePopulation(Population population){
 }
 
 Population ajoutIndividu(Population population, individu indiv){
-    Population nvPopulation = CreerPopulationVide();
+    Population nvPopulation = creerMaillonPopulation();
     nvPopulation->indi=indiv;
     nvPopulation->scoreFitness=calcul_fitness(indiv,A,B);
     nvPopulation->suivant=NULL;
@@ -138,12 +138,6 @@ void supprimerPopulation(Population population){
     }
 }
 
-void recopierIndividu(individu destination, individu source){
-    if(destination != NULL && source != NULL){
-        destination->element = source->element;
-        recopierIndividu(destination->suivant, source->suivant);
-    }
-}
 
 Population selectionnerMeilleursIndividus(Population population, int tSelect){
     if(tSelect<=0){
@@ -188,14 +182,18 @@ Population selectionnerMeilleursIndividus(Population population, int tSelect){
 }
 
 individu niemeIndividu(Population population, int numero){
-    if(estVidePopulation(population)){
+    int taille=taillePopulation(population);
+    if(estVidePopulation(population) || numero>=taille || numero<0){
         return NULL;
     }
     Population tempo= population;
     int cpt=0;
-    while(cpt!=numero){
+    while(cpt!=numero&&tempo!= NULL){
         tempo=tempo->suivant;
         cpt++;
+    }
+    if(tempo == NULL){
+        return NULL;
     }
     return tempo->indi;
 }

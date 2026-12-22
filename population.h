@@ -9,31 +9,28 @@
 #define A -1
 #define B 1
 
+#define A2 0.1
+#define B2 5
+
 typedef struct pop{
-    individu indi; // pointeur vers le premier individu de la population
-    double scoreFitness;
-    struct pop *suivant; // pointeur vers la population suivante
+    individu indi;
+    double scoreFitness;//qualité de l'individu
+    struct pop *suivant; // pointeur vers l'individu suivant
 
 } elements;
 
 typedef elements *Population;
 
-int estVidePopulation(Population popu);
 Population initialiser_population(int taillePop, int longIndiv);
-//Population tetePopulation(Population population);
-
+Population creerMaillonPopulation();
 Population restePopulation(Population population);
 
 Population ajoutIndividu(Population population, individu indi);
 Population trier_population(Population population);
-
-Population meilleur_individu(Population population, int tselect);
-
 int estVidePopulation(Population population);
-Population initialiser_population(int nbIndividus,int longIndiv);
 void afficher_population(Population population);
 int taillePopulation(Population population);
-void supprimerPopulation(Population population); ////à faire
+void supprimerPopulation(Population population);
 void recopierIndividu(individu destination, individu source);
 Population selectionnerMeilleursIndividus(Population population, int tSelect);
 Population croiserPopulation(Population population,float pCroise); 
