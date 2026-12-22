@@ -191,7 +191,7 @@ individu niemeIndividu(Population population, int numero){
 }
 
 
-Population croiserPopulation(Population population){//croiser 2 individus de la pop
+Population croiserPopulation(Population population,float pCroise){//croiser 2 individus de la pop
     if(estVidePopulation(population)){
         return NULL;
     }
@@ -219,7 +219,7 @@ Population croiserPopulation(Population population){//croiser 2 individus de la 
 
         individu nouveauIndividu1=NULL; //individu en tete de la nouvelle population
         individu nouveauIndividu2 = NULL;
-    
+
         croiser_deux_individus(individuARecopie1, individuARecopie2, &nouveauIndividu1, &nouveauIndividu2, pCroise);
         nouvellePopulation = ajoutIndividu(nouvellePopulation,nouveauIndividu1);
         nouvellePopulation = ajoutIndividu(nouvellePopulation, nouveauIndividu2);
@@ -237,7 +237,7 @@ Population croiserPopulation(Population population){//croiser 2 individus de la 
         individu nouveauIndividu2 = NULL;
         individu individuARecopie1=niemeIndividu(population,pos1);// premier individu
         individu individuARecopie2=niemeIndividu(population,pos2);//2e individu
-
+        
         croiser_deux_individus(individuARecopie1, individuARecopie2, &nouveauIndividu1, &nouveauIndividu2,  pCroise);
 
         int choix_random=rand()%2;

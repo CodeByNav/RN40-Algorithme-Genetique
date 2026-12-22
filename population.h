@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include "individu.h"
 
-#define pCroise 0.5
+
 #define A -1
 #define B 1
 
@@ -37,8 +37,8 @@ void afficher_population(Population population);
 int taillePopulation(Population population);
 void supprimerPopulation(Population population); ////à faire
 void recopierIndividu(individu destination, individu source);
-Population selectionnerMeilleursIndidividus(Population population, int tSelect);
-Population croiserPopulation(Population population); 
+Population selectionnerMeilleursIndividus(Population population, int tSelect);
+Population croiserPopulation(Population population,float pCroise); 
 individu niemeIndividu(Population population, int numero);
 
 #endif
