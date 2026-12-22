@@ -1,6 +1,7 @@
 #include "population.h"
 #include "individu.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 Population CreerPopulationVide(){
     Population nouvPopulation = (Population)malloc(sizeof(elements));
@@ -175,3 +176,85 @@ Population selectionnerMeilleursIndividus(Population population, int tSelect){
         return population;
     }
 }
+
+individu niemeIndividu(Population population, int numero){
+    if(estVidePopulation(population)){
+        return NULL;
+    }
+    Population tempo= population;
+    int cpt=0;
+    while(cpt!=numero){
+        tempo=tempo->suivant;
+        cpt++;
+    }
+    return tempo->indi;
+}
+
+
+Population croiserPopulation(Population population){//croiser 2 individus de la pop
+    if(estVidePopulation(population)){
+        return NULL;
+    }
+    int taille=taillePopulation(population);
+    if(taille<2){
+        fprintf(stderr,"pas possible de croiser; la population es trop petite\n");
+        return NULL;
+    }
+    int nbBinome=taille/2;
+    int impair=taille%2;
+
+    Population nouvellePopulation=NULL;
+    int pos1;
+    int pos2;
+    
+    while (nbBinome>0){
+        pos1=rand()%taille;
+        pos2=rand()%taille;
+
+        while(pos1==pos2){
+            pos2=rand()%taille;
+        }
+        individu individuARecopie1=niemeIndividu(population,pos1);// premier individu
+        individu individuARecopie2=niemeIndividu(population,pos2);//2e individu
+
+        individu nouveauIndividu1=NULL; //individu en tete de la nouvelle population
+        individu nouveauIndividu2 = NULL;
+    
+        croiser_deux_individus(individuARecopie1, individuARecopie2, &nouveauIndividu1, &nouveauIndividu2, pCroise);
+        nouvellePopulation = ajoutIndividu(nouvellePopulation,nouveauIndividu1);
+        nouvellePopulation = ajoutIndividu(nouvellePopulation, nouveauIndividu2);
+        nbBinome--;
+        }
+
+    //si nb popultion impair
+    if(impair==1){
+        pos1=rand()%taille;
+        pos2=rand()%taille;
+        while(pos1==pos2){
+            pos2=rand()%taille;
+        }
+        individu nouveauIndividu1=NULL; //individu en tete de la nouvelle population
+        individu nouveauIndividu2 = NULL;
+        individu individuARecopie1=niemeIndividu(population,pos1);// premier individu
+        individu individuARecopie2=niemeIndividu(population,pos2);//2e individu
+
+        croiser_deux_individus(individuARecopie1, individuARecopie2, &nouveauIndividu1, &nouveauIndividu2,  pCroise);
+
+        int choix_random=rand()%2;
+        if(choix_random==0){
+            //on retient le premier enfant
+            nouvellePopulation=ajoutIndividu(nouvellePopulation,nouveauIndividu1);
+            supprimerIndividu(nouveauIndividu2);
+        }
+        else{
+            //on retient le 2e enfant
+            nouvellePopulation=ajoutIndividu(nouvellePopulation,nouveauIndividu2);
+            supprimerIndividu(nouveauIndividu1);
+            
+        }
+    }
+
+    return nouvellePopulation;
+
+}
+
