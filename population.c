@@ -147,25 +147,32 @@ void recopierIndividu(individu destination, individu source){
 
 Population selectionnerMeilleursIndividus(Population population, int tSelect){
     if(tSelect<=0){
+        
         fprintf(stderr, "tSelect doit être strictement positif\n");
         return NULL;
     }
     else if(tSelect>taillePopulation(population)){
+        
         fprintf(stderr, "Sélection impossible, tSelect est plus rand que la taille de la population\n");
         return NULL;
     }
     else{
+        
         Population tempo1=population; //pour suivre population 
         Population tempo2=population; // pour suivre tSelect
         int cpt=0;
         //individu à partir duquel on va modif
         while(cpt<tSelect){
+            
             tempo1=tempo1->suivant;
             cpt++;
         }
+        
 
         cpt=0;
         while(tempo1!=NULL){
+            
+            
             if(cpt==tSelect){
                 cpt=0;
                 tempo2=population;

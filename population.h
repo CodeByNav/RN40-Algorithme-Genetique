@@ -29,8 +29,6 @@ Population trier_population(Population population);
 
 Population meilleur_individu(Population population, int tselect);
 
-Population croiser_population(Population population, float pCroise);
-
 int estVidePopulation(Population population);
 Population initialiser_population(int nbIndividus,int longIndiv);
 void afficher_population(Population population);
